@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ben Amir | STEM Portfolio & Arsenal Champion</title>
+    <style>
+        /* --- CSS STYLING --- */
+        :root {
+            --primary-color: #EF0107; /* Arsenal Red */
+            --secondary-color: #063672; /* Arsenal Blue Accent */
+            --accent-color: #D6A44B; /* Gold Champion Accent */
+            --light-bg: #F4F4F4;
+            --white: #FFFFFF;
+            --dark-text: #111111;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--dark-text);
+            line-height: 1.6;
+            padding-top: 70px; /* Offset for sticky nav */
+        }
+
+        /* Navigation Bar */
+        nav {
+            background-color: var(--white);
+            border-bottom: 3px solid var(--primary-color);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            font-weight: bold;
+            font-size: 20px;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-text);
+            font-weight: 600;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Header / Hero */
+        header {
+            background: linear-gradient(135deg, var(--primary-color) 70%, var(--secondary-color));
+            color: var(--white);
+            padding: 80px 20px;
+            text-align: center;
+            border-bottom: 5px solid var(--accent-color);
+        }
+
+        .header-content h1 {
+            font-size: 42px;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .header-content p {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+        .champion-badge {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: var(--dark-text);
+            padding: 5px 15px;
+            font-weight: bold;
+            border-radius: 20px;
+            margin-top: 15px;
+            font-size: 14px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        /* Main Layout */
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        section {
+            background: var(--white);
+            padding: 30px;
+            margin-bottom: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        h2 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            border-left: 4px solid var(--accent-color);
+            padding-left: 10px;
+            font-size: 24px;
+        }
+
+        /* Grid for Profile Elements */
+        .profile-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--light-bg);
+            padding: 20px;
+            border-radius: 6px;
+            border-top: 3px solid var(--primary-color);
+        }
+
+        .banter {
+            color: #d9534f;
+            font-style: italic;
+            font-weight: bold;
+        }
+
+        /* Slider Gallery Menu */
+        .slider-container {
+            position: relative;
+            max-width: 600px;
+            margin: 0 auto;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .slides {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .slide {
+            min-width: 100%;
+            height: 300px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: #222;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .slide:nth-child(1) { background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), #ef0107; }
+        .slide:nth-child(2) { background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), #063672; }
+        .slide:nth-slice(3) { background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), #d6a44b; }
+
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.7);
+            border: none;
+            padding: 10px 15px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 18px;
+            border-radius: 50%;
+            transition: 0.3s;
+        }
+
+        .slider-btn:hover { background: var(--white); color: var(--primary-color); }
+        .prev { left: 10px; }
+        .next { right: 10px; }
+
+        /* Functionality 1: Game Section */
+        .game-box {
+            text-align: center;
+            padding: 20px;
+            background: var(--light-bg);
+            border-radius: 6px;
+        }
+
+        .clicker-btn {
+            background-color: var(--primary-color);
+            color: var(--white);
+            border: none;
+            padding: 12px 25px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: 0.2s;
+        }
+
+        .clicker-btn:hover {
+            background-color: #cc0005;
+            transform: scale(1.05);
+        }
+
+        /* Functionality 2: Notes / Chat Room */
+        .chat-box {
+            display: flex;
+            flex-direction: column;
+            height: 300px;
+        }
+
+        .chat-messages {
+            flex-grow: 1;
+            background: var(--light-bg);
+            padding: 15px;
+            border-radius: 6px;
+            overflow-y: auto;
+            margin-bottom: 10px;
+            border: 1px solid #ddd;
+        }
+
+        .chat-input-area {
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input {
+            flex-grow: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .chat-send {
+            background: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .chat-send:hover { background: #04254f; }
+
+        .note-item {
+            background: var(--white);
+            padding: 8px 12px;
+            margin-bottom: 8px;
+            border-radius: 4px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            border-left: 3px solid var(--primary-color);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: var(--white);
+            border-top: 1px solid #ddd;
+            font-size: 14px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-container">
+            <div class="logo">Ben Amir</div>
+            <ul class="nav-links">
+                <li><a href="#about">About Me</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#game">Arsenal Game</a></li>
+                <li><a href="#notes">STEM Notes</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header>
+        <div class="header-content">
+            <h1>Hi, I'm Ben Amir</h1>
+            <p>Grade 8 Student | AI Web Developer in the making</p>
+            <div class="champion-badge">🏆 ARSENAL WON TODAY! COYG! 🏆</div>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <section id="about">
+            <h2>My Profile & Interests</h2>
+            <div class="profile-grid">
+                <div class="card">
+                    <h3>🚀 STEM Accomplishment</h3>
+                    <p style="margin-top: 10px;">I am currently building my skills in web development using AI toolsets as part of my <strong>Grade 8 STEM Project</strong>! Today, I successfully deployed this customized website environment.</p>
+                </div>
+                <div class="card">
+                    <h3>⚽ Hobbies & Interests</h3>
+                    <ul style="margin-top: 10px; padding-left: 20px;">
+                        <li>Reading books to learn new things.</li>
+                        <li>Watching <strong>Arsenal</strong> win matches and become Champions!</li>
+                        <li>Watching Chelsea lose the FA Cup title <span class="banter">(haha)</span>.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>❤️ Favorites & Family</h3>
+                    <p style="margin-top: 10px;">I love technology, football, and spending quality time learning with my family who supports my coding journey.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="gallery">
+            <h2>Project Slider Menu</h2>
+            <div class="slider-container">
+                <div class="slides" id="slider">
+                    <div class="slide">
+                        <h3>🔴 Arsenal Champions</h3>
+                        <p>Celebrating the massive trophy win today! Victory through Harmony.</p>
+                    </div>
+                    <div class="slide">
+                        <h3>🤖 STEM Project</h3>
+                        <p>Grade 8 curriculum utilizing state-of-the-art AI systems to build software applications.</p>
+                    </div>
+                    <div class="slide">
+                        <h3>📐 Mathematics Class</h3>
+                        <p>"No Peak Too High!" Achieving milestones in math projects.</p>
+                    </div>
+                </div>
+                <button class="slider-btn prev" onclick="moveSlide(-1)">&#10094;</button>
+                <button class="slider-btn next" onclick="moveSlide(1)">&#10095;</button>
+            </div>
+        </section>
+
+        <section id="game">
+            <h2>Functionality 1: Arsenal Stadium Clicker Game</h2>
+            <div class="game-box">
+                <p>Help Arsenal score goals! Click the button to rack up the championship points.</p>
+                <h3 style="margin-top: 15px; font-size: 28px; color: var(--primary-color);">Goals Scored: <span id="score">0</span></h3>
+                <button class="clicker-btn" onclick="scoreGoal()">Score a Goal! ⚽</button>
+            </div>
+        </section>
+
+        <section id="notes">
+            <h2>Functionality 2: STEM Project Notes & Chat</h2>
+            <div class="chat-box">
+                <div class="chat-messages" id="chatMessages">
+                    <div class="note-item"><strong>System:</strong> Welcome to Ben's note wall. Write down your thought updates or project ideas below!</div>
+                    <div class="note-item"><strong>Ben:</strong> Arsenal is the absolute best team in London! 🔥</div>
+                </div>
+                <div class="chat-input-area">
+                    <input type="text" id="chatInput" class="chat-input" placeholder="Type a note or project idea here...">
+                    <button class="chat-send" onclick="addNote()">Post Note</button>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Ben Amir | Created alongside AI for Grade 8 STEM Project. Come on you Gunners!</p>
+    </footer>
+
+    <script>
+        // 1. Slider Gallery Functionality
+        let currentSlide = 0;
+        const slides = document.getElementById('slider');
+        const totalSlides = document.querySelectorAll('.slide').length;
+
+        function moveSlide(direction) {
+            currentSlide += direction;
+            if (currentSlide >= totalSlides) {
+                currentSlide = 0;
+            }
+            if (currentSlide < 0) {
+                currentSlide = totalSlides - 1;
+            }
+            slides.style.transform = `translateX(-${currentSlide * 100}%)`;
+        }
+
+        // 2. Clicker Game Functionality
+        let score = 0;
+        function scoreGoal() {
+            score++;
+            document.getElementById('score').innerText = score;
+            
+            // Add a fun alert milestone
+            if(score === 10) {
+                alert("10 Goals! Chelsea stands no chance against you! 😂");
+            }
+        }
+
+        // 3. Notes / Chat Room Functionality
+        function addNote() {
+            const inputField = document.getElementById('chatInput');
+            const noteText = inputField.value.trim();
+            
+            if (noteText !== "") {
+                const chatMessages = document.getElementById('chatMessages');
+                
+                // Create new note layout
+                const newNote = document.createElement('div');
+                newNote.className = 'note-item';
+                newNote.innerHTML = `<strong>Guest/Me:</strong> ${noteText}`;
+                
+                // Append and scroll to bottom
+                chatMessages.appendChild(newNote);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+                
+                // Clear input
+                inputField.value = "";
+            }
+        }
+
+        // Allow pressing "Enter" key to post notes
+        document.getElementById('chatInput').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                addNote();
+            }
+        });
+    </script>
+</body>
+</html>
